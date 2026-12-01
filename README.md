@@ -45,7 +45,7 @@ The project is organized using CMake, which builds the executable from the sourc
 - A C++17 compatible compiler
 - VS Code or another C++ development environment
 
-## Build Instructions
+## Build and Compilation Instructions
 
 1. Open a terminal in the project root directory.
 2. Create a build directory if it does not already exist:
