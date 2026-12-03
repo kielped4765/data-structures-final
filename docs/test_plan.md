@@ -62,5 +62,16 @@ that insertion, lookup, update, deletion, and display all are working properly.
 - The removal completed 
 - The record no longer appeared in the final table output
 
+### Test 5: Incremental rehashing
+**Expected Result:**
+- Rehashing starts when the load factor exceeds the threshold
+- Buckets are moved gradually into a larger new table
+- New inserts continue to work during the transition
+
+**Actual Result:**
+- Rehashing started successfully
+- Debug output showed individual buckets being moved into the new table
+- New records were inserted into the resized table during rehashing
+
 ## Results 
 The test run confirmed that the hash table operations are working as intended. 

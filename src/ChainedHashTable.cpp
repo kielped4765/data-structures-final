@@ -63,9 +63,13 @@ void ChainedHashTable::insertIntoBuckets(std::vector<Node*>& targetBuckets, size
 // insert function for adding a new flight record to the hash table
 void ChainedHashTable::insert(const FlightRecord& record) {
 
-    // if rehashing is already happening, insert into the new bucket array and not the old bucket array
+    // if rehashing is active, move one old bucket before inserting the new reocrd
     if (rehashing) {
         moveOneBucket();
+    }
+
+    // if rehashing is still active after moving a bucket, insert into the new table.
+    if (rehashing) {
         insertIntoBuckets(newBuckets, newBucketCount, record);
     }
 
